@@ -1,0 +1,13 @@
+Fase 02 aplicada em rocket (192.168.1.58) em 19/12/2026, commit f99aea5.
+1ª APPLY: exit 3 (driver pede reinício) - Docker 29.10.2, Compose v5.8.1, nvidia 595-server, nvidia-container-toolkit.
+  Backups: /var/backups/sfos-host-prep/20261219T152030Z-8241
+Antes do reboot: iptables v1.8.10 (nf_tables); módulos nf_tables e ip_tables carregados.
+Reboot: ssh voltou em < 1 min (firewall e sshd religaram sozinhos).
+2ª APPLY: exit 0, changes 18 (sandbox rootless do sfos-sandbox, uid 1500). Backups: /var/backups/sfos-host-prep/20261219T152233Z-1569
+  check container (--network none --memory 64m --pids-limit 32) exit 0; /run/user/1500/docker.sock 600; docker.sock do root 660 root:docker.
+3ª APPLY: "host already up to date (changes: 0)".
+nvidia-smi no host: NVIDIA GeForce RTX 3060, 595.112.07, 12288 MiB (12 GB confirmados), 36 C.
+GPU em container (A08): docker run --rm --gpus all ubuntu:24.04 nvidia-smi -> NVIDIA GeForce RTX 3060, 12288 MiB.
+grep -c -- --iptables=false (docker.service do sfos-sandbox): 0.
+nft: inet sfos_host continua carregada junto das tabelas do Docker.
+Falta (dono): teste de queda de luz (tirar da tomada e religar); ligar SVM e conferir Restore AC Power Loss na BIOS.

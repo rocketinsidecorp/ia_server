@@ -1,0 +1,34 @@
+# Zona DNS de rocketinside.com na Hostinger, copiada em 2026-12-19 antes de passar o DNS para o Cloudflare.
+# Nameservers originais: lunar.dns-parking.com, solar.dns-parking.com. Sem DNSSEC (nenhum DS publicado).
+# Para voltar: na Hostinger, "Alterar nameservers" -> usar os da Hostinger (a zona abaixo continua lá).
+# tipo  nome                prio  conteúdo                                                   ttl
+TXT     default._domainkey  -     "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0TG+6Or4W4AE8rJhzSRSeL/zRrBubkoEtTpMNDznAYdM8htu5ga+18hNaihG6J6gcM3kTtlxWYfbvj19LzCYrMVj8i8O2IBJVjqYAcr4U6vfLWGsz/z56ag4NP4SeLIzRqLKZBwUoiwqb60LoJ/HphT+IyarY/wKSFzcVIUran+eVlLHU69MQoLdXwq1o4x45YZVgm9wjlmtpocYPIKwM2LeyJEVExPV2UqEAiIKztpqN6txpNNgkWYdjK9ApKU5izWO+nRrqRYu7s0ezL+dCfuK6Aqvb/bl3EONYW/9kt8OVGLcQVskGcH1VljIHVpeOS32cQjUuG9HLgjWsmRdoQIDAQAB;"  3600
+TXT     resend._domainkey   -     "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCtGCPEVGOxuEhqJc21HLmyJA2gxSQVhwlE4vJT+rLzij/VKyHg2WUMFvO2cSGk6SK6ZA/JR68SDoDjQcUAdtoM0/SSUajI1qmqgB0JylTh3nPTkBUJEExgXA/vLokgqRDbUAXAZ5msnokGDda0ywu0km/Lt0NH+g4xm06grlc11wIDAQAB"  300
+CNAME   www                 -     rocketinside.com                                           300
+CNAME   mta-sts             -     email.rocketinside.com                                     14400
+TXT     anuncios            -     "tiktok-developers-site-verification=BMRz2ktIoFwo70kOV6SpDW4tdod9rc4x"  14400
+A       anuncios            -     184.107.156.7                                              300
+TXT     _smtp._tls          -     "v=TLSRPTv1; rua=mailto:dmarc@rocketinside.com"            14400
+CNAME   links               -     links1.resend-dns.com                                      300
+CNAME   autodiscover        -     email.rocketinside.com                                     14400
+A       echoclip            -     184.107.156.7                                              300
+SRV     _caldavs._tcp       0     1 443 email.rocketinside.com                               14400
+SRV     _carddavs._tcp      0     1 443 email.rocketinside.com                               14400
+SRV     _imaps._tcp         0     1 993 email.rocketinside.com                               14400
+SRV     _submissions._tcp   0     1 465 email.rocketinside.com                               14400
+SRV     _jmap._tcp          0     1 443 email.rocketinside.com                               14400
+SRV     _submission._tcp    0     1 587 email.rocketinside.com                               14400
+A       dashboard-crm       -     184.107.156.7                                              300
+TXT     email               -     "v=spf1 a -all"                                            14400
+A       email               -     184.107.156.7                                              300
+A       hmg                 -     184.107.156.7                                              300
+CNAME   autoconfig          -     email.rocketinside.com                                     14400
+CNAME   ua-auto-config      -     email.rocketinside.com                                     14400
+TXT     send                -     "v=spf1 include:amazonses.com ~all"                        3600
+MX      send                10    feedback-smtp.sa-east-1.amazonses.com                      3600
+TXT     _dmarc              -     "v=DMARC1; p=none; rua=mailto:dmarc@rocketinside.com"      14400
+CAA     @                   -     0 issue "letsencrypt.org"                                  14400
+CAA     @                   -     0 iodef "mailto:dmarc@rocketinside.com"                    14400
+TXT     @                   -     "v=spf1 mx ip4:203.159.80.78 ~all"                         3600
+MX      @                   0     br101.meuemail.seg.br                                      3600
+A       @                   -     184.107.156.7                                              300

@@ -1,0 +1,170 @@
+/* Café Aurora — landing page styles */
+
+:root {
+  --cor-fundo: #fdf8f3;
+  --cor-texto: #3b2a20;
+  --cor-primaria: #6f4e37;
+  --cor-secundaria: #a67c52;
+  --cor-destaque: #e8d9c5;
+  --cor-foco: #b3541e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+/* Header */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 1rem 1.5rem;
+  background-color: var(--cor-primaria);
+  color: var(--cor-fundo);
+}
+
+.logo {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+
+.nav-list {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  color: var(--cor-fundo);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-list a:hover {
+  border-bottom-color: var(--cor-destaque);
+}
+
+/* Hero */
+
+.hero {
+  padding: 4rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(180deg, var(--cor-destaque), var(--cor-fundo));
+}
+
+.hero h1 {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  color: var(--cor-primaria);
+}
+
+.hero p {
+  max-width: 36rem;
+  margin: 0 auto 2rem;
+  font-size: 1.1rem;
+}
+
+.cta {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  background-color: var(--cor-primaria);
+  color: var(--cor-fundo);
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: bold;
+}
+
+.cta:hover {
+  background-color: var(--cor-secundaria);
+}
+
+/* Sections */
+
+section {
+  padding: 3rem 1.5rem;
+}
+
+section h2 {
+  margin-top: 0;
+  text-align: center;
+  color: var(--cor-primaria);
+}
+
+/* Product cards — single column by default (up to 600px) */
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.card {
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid var(--cor-destaque);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 6px rgba(59, 42, 32, 0.08);
+}
+
+.card h3 {
+  margin-top: 0;
+  color: var(--cor-primaria);
+}
+
+/* Contact */
+
+.contato {
+  background-color: var(--cor-destaque);
+}
+
+.contato-lista {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding-left: 1.25rem;
+}
+
+/* Footer */
+
+.site-footer {
+  padding: 1.5rem;
+  text-align: center;
+  background-color: var(--cor-primaria);
+  color: var(--cor-fundo);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* Focus visibility for all links */
+
+a:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Three card columns above 900px */
+
+@media (min-width: 901px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

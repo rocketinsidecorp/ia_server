@@ -1,0 +1,474 @@
+{
+  "schema": "preflight/1",
+  "tool_version": "1.0.0",
+  "hostname": "rocket",
+  "generated_utc": "20261219T151807Z",
+  "is_root": true,
+  "check_egress": true,
+  "json_backend": "jq",
+  "sections": [
+    {
+      "name": "OS",
+      "status": "OK",
+      "finding": "os-release: Ubuntu 24.04.5 LTS"
+    },
+    {
+      "name": "CPU",
+      "status": "WARN",
+      "finding": "virtualization: no svm/vmx flag: SVM disabled in BIOS or hidden by a hypervisor"
+    },
+    {
+      "name": "Board/BIOS",
+      "status": "OK",
+      "finding": "dmidecode: available"
+    },
+    {
+      "name": "RAM",
+      "status": "OK",
+      "finding": "ram-total: 31.3 GiB usable (expected 32 GB +/- 2)"
+    },
+    {
+      "name": "IOMMU",
+      "status": "OK",
+      "finding": "kernel-cmdline: BOOT_IMAGE=/vmlinuz-7.0.0-44-generic root=/dev/mapper/ubuntu--vg-ubuntu--lv ro (no explicit..."
+    },
+    {
+      "name": "GPU",
+      "status": "MISSING_TOOL",
+      "finding": "nvidia-smi: nvidia-smi not found (NVIDIA driver not installed, or no NVIDIA GPU)"
+    },
+    {
+      "name": "Storage",
+      "status": "MISSING_TOOL",
+      "finding": "smart:/dev/nvme0n1: neither nvme-cli nor smartmontools installed"
+    },
+    {
+      "name": "Temperatures",
+      "status": "MISSING_TOOL",
+      "finding": "sensors: lm-sensors not installed; using /sys/class/thermal and /sys/class/hwmon"
+    },
+    {
+      "name": "Network",
+      "status": "OK",
+      "finding": "interfaces: 2 interfaces (see details)"
+    },
+    {
+      "name": "Listening services",
+      "status": "OK",
+      "finding": "listeners: 8 sockets; ports on all interfaces: 22 22"
+    },
+    {
+      "name": "Firewall",
+      "status": "WARN",
+      "finding": "ufw: ENABLED=no in ufw.conf, ufw.service active (live rules not queried)"
+    },
+    {
+      "name": "Docker",
+      "status": "MISSING_TOOL",
+      "finding": "docker-cli: docker not installed"
+    },
+    {
+      "name": "Admin access",
+      "status": "WARN",
+      "finding": "sshd-effective: PasswordAuthentication yes, PermitRootLogin without-password"
+    },
+    {
+      "name": "Data to preserve",
+      "status": "OK",
+      "finding": "mount-points: 3 real-filesystem mounts (list in details)"
+    },
+    {
+      "name": "Power/boot",
+      "status": "OK",
+      "finding": "firmware-mode: UEFI (/sys/firmware/efi exists)"
+    }
+  ],
+  "checks": [
+    {
+      "section": "OS",
+      "check": "os-release",
+      "status": "OK",
+      "value": "Ubuntu 24.04.5 LTS"
+    },
+    {
+      "section": "OS",
+      "check": "kernel",
+      "status": "OK",
+      "value": "7.0.0-44-generic x86_64"
+    },
+    {
+      "section": "OS",
+      "check": "uptime",
+      "status": "OK",
+      "value": "0d 0h 5m"
+    },
+    {
+      "section": "OS",
+      "check": "timezone",
+      "status": "OK",
+      "value": "Etc/UTC (from /etc/localtime or /etc/timezone)"
+    },
+    {
+      "section": "OS",
+      "check": "ntp-sync",
+      "status": "OK",
+      "value": "systemd-timesyncd synchronized marker present (/run/systemd/timesync/synchronized)"
+    },
+    {
+      "section": "OS",
+      "check": "environment",
+      "status": "OK",
+      "value": "no container/VM indicator found (systemd-detect-virt: none)"
+    },
+    {
+      "section": "CPU",
+      "check": "cpu-model",
+      "status": "OK",
+      "value": "AMD Ryzen 7 5700X 8-Core Processor"
+    },
+    {
+      "section": "CPU",
+      "check": "cpu-cores",
+      "status": "OK",
+      "value": "8 physical cores"
+    },
+    {
+      "section": "CPU",
+      "check": "cpu-threads",
+      "status": "OK",
+      "value": "16 threads (2 per core)"
+    },
+    {
+      "section": "CPU",
+      "check": "virtualization",
+      "status": "WARN",
+      "value": "no svm/vmx flag: SVM disabled in BIOS or hidden by a hypervisor"
+    },
+    {
+      "section": "Board/BIOS",
+      "check": "dmidecode",
+      "status": "OK",
+      "value": "available"
+    },
+    {
+      "section": "Board/BIOS",
+      "check": "baseboard",
+      "status": "OK",
+      "value": "ASUSTeK COMPUTER INC. / TUF GAMING B550M-PLUS (source: dmidecode)"
+    },
+    {
+      "section": "Board/BIOS",
+      "check": "bios",
+      "status": "OK",
+      "value": "vendor=American Megatrends Inc. version=3645 date=09/10/2026 (source: dmidecode)"
+    },
+    {
+      "section": "RAM",
+      "check": "ram-total",
+      "status": "OK",
+      "value": "31.3 GiB usable (expected 32 GB +/- 2)"
+    },
+    {
+      "section": "RAM",
+      "check": "swap",
+      "status": "OK",
+      "value": "8.0 GiB swap"
+    },
+    {
+      "section": "RAM",
+      "check": "dimm:DIMM_A2",
+      "status": "OK",
+      "value": "size=16 GB speed=3200 MT/s configured=3200 MT/s maker=PUSKILL part=PSK-D4D22M3200BH-16G"
+    },
+    {
+      "section": "RAM",
+      "check": "dimm:DIMM_B2",
+      "status": "OK",
+      "value": "size=16 GB speed=3200 MT/s configured=3200 MT/s maker=PUSKILL part=PSK-D4D22M3200BH-16G"
+    },
+    {
+      "section": "RAM",
+      "check": "dimm-speed",
+      "status": "OK",
+      "value": "configured speed matches rated speed on all DIMMs"
+    },
+    {
+      "section": "RAM",
+      "check": "dimm-channels",
+      "status": "OK",
+      "value": "2 DIMMs populated"
+    },
+    {
+      "section": "IOMMU",
+      "check": "kernel-cmdline",
+      "status": "OK",
+      "value": "BOOT_IMAGE=/vmlinuz-7.0.0-44-generic root=/dev/mapper/ubuntu--vg-ubuntu--lv ro (no explicit iommu= option; kernel default applies)"
+    },
+    {
+      "section": "IOMMU",
+      "check": "iommu-groups",
+      "status": "OK",
+      "value": "20 groups present"
+    },
+    {
+      "section": "IOMMU",
+      "check": "dmesg-iommu",
+      "status": "OK",
+      "value": "[    0.097461] AMD-Vi: Using global IVHD EFR:0x0, EFR2:0x0 ; [    0.518160] iommu: Default domain type: Translated ; [    0.518160] iommu: DMA domain TLB invalidation policy: lazy mode ; [    0.552489] pci 0000:00:00.2: AMD-Vi: IOMMU performance counters supported ; [    0.552563] pci 0000:00:01.0: Adding to iommu group 0 ; [    0.552583] pci 0000:00:01.2: Adding to iommu group 1 ; [    0.552608] pci 0000:00:02.0: Adding to iommu group 2 ; [    0.552639] pci 0000:00:03.0: Adding to iommu group 3 ; [    0.552658] pci 0000:00:03.1: Adding to iommu group 4 ; [    0.552681] pci 0000:00:04.0: Addin ...[truncated]"
+    },
+    {
+      "section": "GPU",
+      "check": "lspci-gpu",
+      "status": "OK",
+      "value": "07:00.0 VGA compatible controller [0300]: NVIDIA Corporation GA106 [GeForce RTX 3060 Lite Hash Rate] [10de:2504] (rev a1)"
+    },
+    {
+      "section": "GPU",
+      "check": "nvidia-smi",
+      "status": "MISSING_TOOL",
+      "value": "nvidia-smi not found (NVIDIA driver not installed, or no NVIDIA GPU)"
+    },
+    {
+      "section": "GPU",
+      "check": "gpu-model",
+      "status": "OK",
+      "value": "lspci names an RTX 3060-class device (driver absent, so variant unconfirmed)"
+    },
+    {
+      "section": "GPU",
+      "check": "gpu-vram",
+      "status": "NOT_APPLICABLE",
+      "value": "VRAM needs a loaded NVIDIA driver and nvidia-smi. The RTX 3060 also exists as an 8 GB card; confirm 12 GB after the driver is installed"
+    },
+    {
+      "section": "Storage",
+      "check": "lsblk",
+      "status": "OK",
+      "value": "block devices listed (serial numbers deliberately not requested)"
+    },
+    {
+      "section": "Storage",
+      "check": "root-fs-usage",
+      "status": "OK",
+      "value": "/ is 2% used"
+    },
+    {
+      "section": "Storage",
+      "check": "smart:/dev/nvme0n1",
+      "status": "MISSING_TOOL",
+      "value": "neither nvme-cli nor smartmontools installed"
+    },
+    {
+      "section": "Temperatures",
+      "check": "sensors",
+      "status": "MISSING_TOOL",
+      "value": "lm-sensors not installed; using /sys/class/thermal and /sys/class/hwmon"
+    },
+    {
+      "section": "Temperatures",
+      "check": "sysfs-temps",
+      "status": "OK",
+      "value": "highest reading 45.9 C across 6 sensors"
+    },
+    {
+      "section": "Network",
+      "check": "interfaces",
+      "status": "OK",
+      "value": "2 interfaces (see details)"
+    },
+    {
+      "section": "Network",
+      "check": "default-route",
+      "status": "OK",
+      "value": "default via 192.168.1.1 dev enp6s0 proto dhcp src 192.168.1.58 metric 100"
+    },
+    {
+      "section": "Network",
+      "check": "ipv4-class",
+      "status": "OK",
+      "value": "192.168.1.58 is private (RFC1918): behind a router/NAT. This does NOT prove whether the ISP uses CGNAT; compare the router's WAN address with 100.64.0.0/10 in the router UI"
+    },
+    {
+      "section": "Network",
+      "check": "dns-resolvers",
+      "status": "OK",
+      "value": "127.0.0.53  (from /etc/resolv.conf; 127.0.0.53 means systemd-resolved stub)"
+    },
+    {
+      "section": "Network",
+      "check": "ipv6",
+      "status": "OK",
+      "value": "1 global IPv6 address(es)"
+    },
+    {
+      "section": "Network",
+      "check": "egress",
+      "status": "OK",
+      "value": "HTTPS reachable, HTTP 200 in 68 ms (response body discarded; public IP not recorded)"
+    },
+    {
+      "section": "Listening services",
+      "check": "listeners",
+      "status": "OK",
+      "value": "8 sockets; ports on all interfaces: 22 22"
+    },
+    {
+      "section": "Listening services",
+      "check": "process-names",
+      "status": "NOT_APPLICABLE",
+      "value": "not collected: read from /proc/net without ss (sock_diag modules not loaded)"
+    },
+    {
+      "section": "Listening services",
+      "check": "systemd-services",
+      "status": "OK",
+      "value": "18 running services (list in details)"
+    },
+    {
+      "section": "Firewall",
+      "check": "ufw",
+      "status": "WARN",
+      "value": "ENABLED=no in ufw.conf, ufw.service active (live rules not queried)"
+    },
+    {
+      "section": "Firewall",
+      "check": "nftables",
+      "status": "OK",
+      "value": "0 tables, 0 chains (counts only; ruleset not dumped)"
+    },
+    {
+      "section": "Firewall",
+      "check": "iptables-legacy",
+      "status": "OK",
+      "value": "binary present; legacy tables already instantiated: none (rules not listed: listing them would load kernel modules)"
+    },
+    {
+      "section": "Firewall",
+      "check": "iptables-backend",
+      "status": "OK",
+      "value": "iptables v1.8.10 (nf_tables)"
+    },
+    {
+      "section": "Docker",
+      "check": "docker-cli",
+      "status": "MISSING_TOOL",
+      "value": "docker not installed"
+    },
+    {
+      "section": "Docker",
+      "check": "docker-group",
+      "status": "NOT_APPLICABLE",
+      "value": "no docker group"
+    },
+    {
+      "section": "Docker",
+      "check": "nvidia-container-toolkit",
+      "status": "MISSING_TOOL",
+      "value": "nvidia-ctk not found"
+    },
+    {
+      "section": "Admin access",
+      "check": "sshd-installed",
+      "status": "OK",
+      "value": "installed"
+    },
+    {
+      "section": "Admin access",
+      "check": "sshd-running",
+      "status": "OK",
+      "value": "active"
+    },
+    {
+      "section": "Admin access",
+      "check": "sshd-effective",
+      "status": "WARN",
+      "value": "PasswordAuthentication yes, PermitRootLogin without-password"
+    },
+    {
+      "section": "Admin access",
+      "check": "login-users",
+      "status": "OK",
+      "value": "bonjorno(uid=1000,shell=/bin/bash,ssh_ids=2) (ssh_ids = number of authorized SSH public keys; their contents are never read or printed)"
+    },
+    {
+      "section": "Admin access",
+      "check": "extra-uid0",
+      "status": "OK",
+      "value": "only root has UID 0"
+    },
+    {
+      "section": "Admin access",
+      "check": "group:sudo",
+      "status": "OK",
+      "value": "bonjorno"
+    },
+    {
+      "section": "Data to preserve",
+      "check": "mount-points",
+      "status": "OK",
+      "value": "3 real-filesystem mounts (list in details)"
+    },
+    {
+      "section": "Data to preserve",
+      "check": "dirs:/home",
+      "status": "OK",
+      "value": "1 top-level directories (sizes in details)"
+    },
+    {
+      "section": "Data to preserve",
+      "check": "dirs:/srv",
+      "status": "OK",
+      "value": "1 top-level directories (sizes in details)"
+    },
+    {
+      "section": "Data to preserve",
+      "check": "dirs:/opt",
+      "status": "OK",
+      "value": "no sub-directories"
+    },
+    {
+      "section": "Data to preserve",
+      "check": "dirs:/var/lib/docker",
+      "status": "NOT_APPLICABLE",
+      "value": "does not exist"
+    },
+    {
+      "section": "Power/boot",
+      "check": "firmware-mode",
+      "status": "OK",
+      "value": "UEFI (/sys/firmware/efi exists)"
+    },
+    {
+      "section": "Power/boot",
+      "check": "bootloader",
+      "status": "OK",
+      "value": "GRUB"
+    },
+    {
+      "section": "Power/boot",
+      "check": "secure-boot",
+      "status": "OK",
+      "value": "SecureBoot disabled (when enabled, NVIDIA DKMS modules need MOK enrollment)"
+    },
+    {
+      "section": "Power/boot",
+      "check": "ac-power-loss",
+      "status": "NOT_APPLICABLE",
+      "value": "cannot be read from the OS"
+    }
+  ],
+  "notes": [
+    {
+      "section": "Firewall",
+      "text": "Docker-published ports (-p / ports:) are inserted into the nat/FORWARD chains ahead of UFW rules, so they bypass UFW. A UFW 'active' status alone is NOT evidence that a container port is closed; check the Docker section and the real listeners."
+    },
+    {
+      "section": "Data to preserve",
+      "text": "Top-level directory names only; nothing deeper is listed. The owner decides what must be preserved before any reinstall."
+    },
+    {
+      "section": "Power/boot",
+      "text": "Set 'Restore AC Power Loss = Power On' in the ASUS BIOS (usually under Advanced > APM Configuration) so the server returns after a power cut. This script cannot read it; verify it by hand."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+:root {
+  --cor-primaria: #6f4e37;
+  --cor-fundo: #fbf4ea;
+  --cor-texto: #2e2018;
+  --cor-destaque: #f2c27b;
+  --cor-foco: #b3541e;
+  --cor-foco-escuro: #fbf4ea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Cabeçalho */
+.site-header {
+  background: var(--cor-primaria);
+  color: var(--cor-fundo);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.marca {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.menu {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header a,
+.site-footer a {
+  color: var(--cor-fundo);
+}
+
+/* Hero */
+.hero {
+  padding: 4rem 0;
+  background: var(--cor-destaque);
+}
+
+.hero h1 {
+  margin: 0 0 1rem;
+  font-size: 2.2rem;
+  line-height: 1.2;
+}
+
+.hero p {
+  margin: 0 0 1.5rem;
+  max-width: 36rem;
+}
+
+.cta {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  background: var(--cor-primaria);
+  color: var(--cor-fundo);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.cta:hover {
+  background: var(--cor-texto);
+}
+
+/* Seções (produtos e contato compartilham o mesmo padrão) */
+.secao {
+  padding: 3rem 0;
+}
+
+.secao h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.8rem;
+}
+
+.secao p {
+  margin: 0 0 0.5rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.card {
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--cor-destaque);
+  border-radius: 8px;
+}
+
+.card h3 {
+  margin: 0 0 0.5rem;
+}
+
+.card p {
+  margin: 0;
+}
+
+/* Rodapé */
+.site-footer {
+  padding: 2rem 0;
+  background: var(--cor-primaria);
+  color: var(--cor-fundo);
+}
+
+.site-footer p {
+  margin: 0 0 0.5rem;
+}
+
+/* Foco do teclado */
+a:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 3px;
+}
+
+.site-header a:focus-visible,
+.site-footer a:focus-visible {
+  outline-color: var(--cor-foco-escuro);
+}
+
+/* Telas pequenas */
+@media (max-width: 600px) {
+  .header-inner {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* Telas largas */
+@media (min-width: 901px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

@@ -1,0 +1,15 @@
+Fase 01 aplicada em rocket (192.168.1.58) em 19/12/2026 15:19 UTC, commit f99aea5.
+host-prep phase01 APPLY: changes 14; backups e MANIFEST em /var/backups/sfos-host-prep/20261219T151918Z-5351
+Repetição (dry run): changes 0, refusals 0.
+SFOS_LAN_CIDR=192.168.1.0/24. Fuso do servidor: America/Cuiaba.
+
+sudo sshd -T | grep -E 'passwordauth|permitroot|kbdinter|allowusers':
+permitrootlogin no
+passwordauthentication no
+kbdinteractiveauthentication no
+allowusers bonjorno
+
+Testes do Mac:
+- nova sessão com chave: entrou
+- sem chave: Permission denied (publickey); servidor oferece só publickey
+- root: Permission denied (publickey)
